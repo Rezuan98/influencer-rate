@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Influencer Marketing Dashboard')</title>
-    
+    <title>@yield('title', 'Influencer Master Dashboard')</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="80x80" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="80x80" href="{{ asset('favicon.ico') }}">
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
@@ -140,6 +143,11 @@
             padding: 0.5rem 1rem;
             background: var(--light-color);
             border-radius: 50px;
+        }
+
+        .user-info:hover{
+
+            background: #b2beca;
         }
 
         .user-avatar {
@@ -290,6 +298,9 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
+       
+
+
     </style>
     
     @stack('styles')
@@ -298,7 +309,7 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <div class="sidebar-header">
-            <h5 class="text-white">Influencer Campaigns</h5>
+            <h5 class="text-white" style="font-family: 'Aguafina Script', cursive;">Influencer Campaigns</h5>
             
         </div>
         
@@ -306,7 +317,19 @@
             <a href="{{ route('dashboard') }}" class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <i class="fas fa-tachometer-alt"></i> Dashboard
             </a>
-            
+
+             <a href="{{ route('influencers.index') }}" class="menu-item {{ request()->routeIs('influencers.*') ? 'active' : '' }}">
+                <i class="fas fa-users"></i> Influencers
+            </a>
+
+            <a href="{{ route('influencer-rates.index') }}" class="menu-item {{ request()->routeIs('influencer-rates.*') ? 'active' : '' }}">
+                <i class="fas fa-dollar-sign"></i> Influencer Budgeting
+            </a>
+
+            <a href="{{ route('campaigns.index') }}" class="menu-item {{ request()->routeIs('campaigns.*') ? 'active' : '' }}">
+                <i class="fas fa-bullhorn"></i> Campaigns
+            </a>
+
             <a href="{{ route('business-units.index') }}" class="menu-item {{ request()->routeIs('business-units.*') ? 'active' : '' }}">
                 <i class="fas fa-building"></i> Business Units
             </a>
@@ -319,31 +342,28 @@
                 <i class="fas fa-handshake"></i> Agencies
             </a>
             
-            <a href="{{ route('influencers.index') }}" class="menu-item {{ request()->routeIs('influencers.*') ? 'active' : '' }}">
-                <i class="fas fa-users"></i> Influencers
-            </a>
             
-            <a href="{{ route('campaigns.index') }}" class="menu-item {{ request()->routeIs('campaigns.*') ? 'active' : '' }}">
-                <i class="fas fa-bullhorn"></i> Campaigns
-            </a>
-            
-            <a href="{{ route('influencer-rates.index') }}" class="menu-item {{ request()->routeIs('influencer-rates.*') ? 'active' : '' }}">
-                <i class="fas fa-dollar-sign"></i> Influencer Rates
-            </a>
         </nav>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
         <!-- Top Navigation -->
-        <div class="top-nav">
+        <div class="top-nav justify-content-between">
             <h1 class="nav-title">@yield('page-title', 'Dashboard')</h1>
             <div class="nav-actions">
-                <div class="user-info">
-                    <div class="user-avatar">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <span>Admin User</span>
+                <div class="user-info hover:">
+                    
+                    {{-- <a href="{{ route('logout') }}" class="btn btn-success">Logout</a> --}}
+
+                     <form method="POST" action="{{ route('logout') }}">
+            @csrf
+
+      <button type="submit" class="btn btn-link btn-sm text-secondary text-decoration-none logout-btn">
+    {{ __('Log Out') }}
+</button>
+
+        </form>
                 </div>
             </div>
         </div>

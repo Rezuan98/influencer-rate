@@ -144,11 +144,11 @@
                     <!-- Total Amount -->
                     <div class="col-md-6">
                         <label for="total_amount" class="form-label fw-semibold">
-                            <i class="fas fa-dollar-sign me-2 text-danger"></i>
+                            {{-- <i class="fas fa-dollar-sign me-2 text-danger"></i> --}}
                             Total Amount *
                         </label>
                         <div class="input-group input-group-lg">
-                            <span class="input-group-text">$</span>
+                            <span class="input-group-text"><strong>৳</strong></span>
                             <input type="number" 
                                    step="0.01" 
                                    min="0" 

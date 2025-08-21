@@ -233,7 +233,8 @@
                 Showing {{ $campaigns->firstItem() }} to {{ $campaigns->lastItem() }} of {{ $campaigns->total() }} campaigns
             </div>
             <div>
-                {{ $campaigns->links() }}
+                {{ $campaigns->onEachSide(1)->links('pagination::bootstrap-5') }}
+
             </div>
         </div>
     </div>

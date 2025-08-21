@@ -245,7 +245,8 @@
                 Showing {{ $influencerRates->firstItem() }} to {{ $influencerRates->lastItem() }} of {{ $influencerRates->total() }} rates
             </div>
             <div>
-                {{ $influencerRates->appends(request()->query())->links() }}
+                {{ $influencerRates->appends(request()->query())->onEachSide(1)->links('pagination::bootstrap-5') }}
+
             </div>
         </div>
     </div>

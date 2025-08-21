@@ -206,7 +206,8 @@
                 Showing {{ $influencers->firstItem() }} to {{ $influencers->lastItem() }} of {{ $influencers->total() }} influencers
             </div>
             <div>
-                {{ $influencers->links() }}
+                {{ $influencers->onEachSide(1)->links('pagination::bootstrap-5') }}
+
             </div>
         </div>
     </div>
@@ -214,7 +215,7 @@
 </div>
 
 <!-- Quick Insights Card -->
-{{-- @if($influencers->count() > 0)
+ @if($influencers->count() > 0)
 <div class="row g-4 mt-4">
     <div class="col-xl-6">
         <div class="bg-white rounded-3 shadow-sm p-4">
@@ -277,7 +278,7 @@
         </div>
     </div>
 </div>
-@endif --}}
+@endif 
 @endsection
 
 @push('scripts')
@@ -302,4 +303,11 @@ $(document).ready(function() {
     });
 });
 </script>
+@endpush
+
+@push('styles')
+    <style>
+ul.pagination { font-size: .875rem; }                /* smaller text */
+ul.pagination .page-link { padding: .25rem .5rem; }  /* tighter buttons */
+        </style>
 @endpush

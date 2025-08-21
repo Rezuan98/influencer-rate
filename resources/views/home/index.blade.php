@@ -1,12 +1,21 @@
 @extends('home.home')
 
-@section('title', 'Dashboard - Influence Hub')
+@section('title', 'Influencer Master Dashboard')
 @section('page-title', 'Dashboard Overview')
 
 @section('content')
 <div class="row g-4">
     <!-- Stats Cards -->
-    <div class="col-xl-3 col-md-6">
+    <div class="col-xl-4 col-md-6">
+        <div class="stat-card warning">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-number text-warning">{{ $stats['influencers'] ?? 0 }}</div>
+            <div class="stat-label">Influencers Associated</div>
+        </div>
+    </div>
+    {{-- <div class="col-xl-3 col-md-6">
         <div class="stat-card primary">
             <div class="stat-icon">
                 <i class="fas fa-building"></i>
@@ -14,35 +23,25 @@
             <div class="stat-number text-primary">{{ $stats['business_units'] ?? 0 }}</div>
             <div class="stat-label">Business Units</div>
         </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card success">
-            <div class="stat-icon">
-                <i class="fas fa-tags"></i>
-            </div>
-            <div class="stat-number text-success">{{ $stats['brands'] ?? 0 }}</div>
-            <div class="stat-label">Brands</div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card warning">
-            <div class="stat-icon">
-                <i class="fas fa-users"></i>
-            </div>
-            <div class="stat-number text-warning">{{ $stats['influencers'] ?? 0 }}</div>
-            <div class="stat-label">Influencers</div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-md-6">
+    </div> --}}
+    <div class="col-xl-4 col-md-6">
         <div class="stat-card info">
             <div class="stat-icon">
                 <i class="fas fa-bullhorn"></i>
             </div>
             <div class="stat-number text-info">{{ $stats['campaigns'] ?? 0 }}</div>
             <div class="stat-label"> Campaigns</div>
+        </div>
+    </div>
+
+
+    <div class="col-xl-4 col-md-6">
+        <div class="stat-card success">
+            <div class="stat-icon">
+                <i class="fas fa-tags"></i>
+            </div>
+            <div class="stat-number text-success">{{ $stats['brands'] ?? 0 }}</div>
+            <div class="stat-label">Brands</div>
         </div>
     </div>
 </div>
@@ -54,8 +53,8 @@
             <div class="stat-icon">
                 {{-- <i class="fas fa-dollar-sign"></i> --}}
             </div>
-            <div class="stat-number text-danger"><strong>৳</strong>{{ number_format($stats['total_budget'] ?? 0, 2) }}</div>
-            <div class="stat-label">Total Campaign Budget</div>
+            <div class="stat-number text-danger"><strong>৳</strong>{{ number_format($stats['total_budget'] ?? 0, 0) }}</div>
+            <div class="stat-label">Total Spent on Influencer Campaigns</div>
         </div>
     </div>
 
@@ -65,7 +64,7 @@
                 <i class="fas fa-handshake"></i>
             </div>
             <div class="stat-number" style="color: #8b5cf6;">{{ $stats['agencies'] ?? 0 }}</div>
-            <div class="stat-label">Partner Agencies</div>
+            <div class="stat-label">Partner Agencies Involved</div>
         </div>
     </div>
 </div>
@@ -81,7 +80,7 @@
         <div class="col-md-4">
             <a href="{{ route('influencer-rates.create') }}" class="action-btn w-100 justify-content-center">
                 <i class="fas fa-plus"></i>
-                Add New Rate
+                Add Influencer Budget 
             </a>
         </div>
         

@@ -206,7 +206,8 @@
                 Showing {{ $brands->firstItem() }} to {{ $brands->lastItem() }} of {{ $brands->total() }} brands
             </div>
             <div>
-                {{ $brands->links() }}
+               {{ $brands->onEachSide(1)->links('pagination::bootstrap-5') }}
+
             </div>
         </div>
     </div>
@@ -281,4 +282,11 @@ $(document).ready(function() {
     });
 });
 </script>
+@endpush
+
+@push('styles')
+    <style>
+ul.pagination { font-size: .875rem; }                /* smaller text */
+ul.pagination .page-link { padding: .25rem .5rem; }  /* tighter buttons */
+        </style>
 @endpush
