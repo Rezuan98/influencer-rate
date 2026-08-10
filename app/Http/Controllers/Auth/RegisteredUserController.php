@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Agency;
 use App\Models\User;
+use App\Services\EngagementWriter;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,7 +21,9 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        return view('auth.register', [
+            'agencies' => Agency::orderBy('name')->pluck('name'),
+        ]);
     }
 
     /**
@@ -27,18 +31,26 @@ class RegisteredUserController extends Controller
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, EngagementWriter $writer): RedirectResponse
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'agency' => ['required', 'string', 'max:255'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ], [
+            'agency.required' => 'Tell us which agency you are submitting data for.',
         ]);
+
+        // Self-service signups are agency users, scoped to their own agency's data.
+        $agency = $writer->resolve(Agency::class, $request->agency);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => User::ROLE_AGENCY,
+            'agency_id' => $agency->id,
         ]);
 
         event(new Registered($user));

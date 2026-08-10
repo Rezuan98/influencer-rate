@@ -30,7 +30,7 @@
                 <a href="{{ route('influencers.edit', $influencer) }}" class="btn btn-outline-warning">
                     <i class="fas fa-edit me-2"></i>Edit Profile
                 </a>
-                <a href="{{ route('influencer-rates.create') }}?influencer={{ $influencer->id }}" class="action-btn" style="background: linear-gradient(135deg, #10b981, #059669);">
+                <a href="{{ route('submissions.create', ['influencer' => $influencer->id]) }}" class="action-btn" style="background: linear-gradient(135deg, #10b981, #059669);">
                     <i class="fas fa-plus me-2"></i>Add Campaign
                 </a>
             </div>
@@ -338,7 +338,7 @@
                     <i class="fas fa-bullhorn fa-4x text-muted mb-3" style="opacity: 0.3;"></i>
                     <h6 class="text-muted mb-3">No Campaign History</h6>
                     <p class="text-muted mb-4">This influencer hasn't participated in any campaigns yet.</p>
-                    <a href="{{ route('influencer-rates.create') }}?influencer={{ $influencer->id }}" class="btn btn-primary">
+                    <a href="{{ route('submissions.create', ['influencer' => $influencer->id]) }}" class="btn btn-primary">
                         <i class="fas fa-plus me-2"></i>Create First Campaign
                     </a>
                 </div>

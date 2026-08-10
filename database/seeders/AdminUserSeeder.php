@@ -19,6 +19,8 @@ class AdminUserSeeder extends Seeder
                 'name' => 'Admin',
                 'email' => 'ubl-dmc-influencerbase@gmail.com',
                 'password' => Hash::make('influencerbase$ubl2025'),
+                'role' => 'admin',
+                'agency_id' => null,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]

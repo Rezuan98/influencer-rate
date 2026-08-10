@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\AgencyScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class InfluencerRate extends Model
 {
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new AgencyScope('agency_id'));
+    }
 
     protected $fillable = [
         'business_unit_id',

@@ -318,6 +318,14 @@
                 <i class="fas fa-tachometer-alt"></i> Dashboard
             </a>
 
+            <a href="{{ route('submissions.create') }}" class="menu-item {{ request()->routeIs('submissions.*') ? 'active' : '' }}">
+                <i class="fas fa-pen-to-square"></i> Submit Data
+            </a>
+
+            <a href="{{ route('imports.index') }}" class="menu-item {{ request()->routeIs('imports.*') ? 'active' : '' }}">
+                <i class="fas fa-file-import"></i> Import Excel / CSV
+            </a>
+
              <a href="{{ route('influencers.index') }}" class="menu-item {{ request()->routeIs('influencers.*') ? 'active' : '' }}">
                 <i class="fas fa-users"></i> Influencers
             </a>
@@ -330,17 +338,19 @@
                 <i class="fas fa-bullhorn"></i> Campaigns
             </a>
 
-            <a href="{{ route('business-units.index') }}" class="menu-item {{ request()->routeIs('business-units.*') ? 'active' : '' }}">
-                <i class="fas fa-building"></i> Business Units
-            </a>
-            
-            <a href="{{ route('brands.index') }}" class="menu-item {{ request()->routeIs('brands.*') ? 'active' : '' }}">
-                <i class="fas fa-tags"></i> Brands
-            </a>
-            
-            <a href="{{ route('agencies.index') }}" class="menu-item {{ request()->routeIs('agencies.*') ? 'active' : '' }}">
-                <i class="fas fa-handshake"></i> Agencies
-            </a>
+            @if(auth()->user()?->isAdmin())
+                <a href="{{ route('business-units.index') }}" class="menu-item {{ request()->routeIs('business-units.*') ? 'active' : '' }}">
+                    <i class="fas fa-building"></i> Business Units
+                </a>
+
+                <a href="{{ route('brands.index') }}" class="menu-item {{ request()->routeIs('brands.*') ? 'active' : '' }}">
+                    <i class="fas fa-tags"></i> Brands
+                </a>
+
+                <a href="{{ route('agencies.index') }}" class="menu-item {{ request()->routeIs('agencies.*') ? 'active' : '' }}">
+                    <i class="fas fa-handshake"></i> Agencies
+                </a>
+            @endif
             
             
         </nav>
@@ -353,7 +363,17 @@
             <h1 class="nav-title">@yield('page-title', 'Dashboard')</h1>
             <div class="nav-actions">
                 <div class="user-info hover:">
-                    
+                    @auth
+                        <span class="text-muted small me-3">
+                            {{ auth()->user()->name }}
+                            @if(auth()->user()->isAgency())
+                                <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">
+                                    {{ auth()->user()->agency?->name ?? 'No agency' }}
+                                </span>
+                            @endif
+                        </span>
+                    @endauth
+
                     {{-- <a href="{{ route('logout') }}" class="btn btn-success">Logout</a> --}}
 
                      <form method="POST" action="{{ route('logout') }}">

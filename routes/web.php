@@ -12,6 +12,8 @@ use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\InfluencerRateController;
 use App\Http\Controllers\DeliverableController;
 use App\Http\Controllers\SocialAccountController;
+use App\Http\Controllers\SubmissionController;
+use App\Http\Controllers\ImportController;
 
 
 
@@ -32,16 +34,31 @@ Route::middleware('auth')->group(function () {
     // Dashboard Route
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-// Business Units Routes
-Route::resource('business-units', BusinessUnitController::class);
+// Master data — admins only; agency users introduce these names through their submissions.
+Route::middleware('admin')->group(function () {
+    // Business Units Routes
+    Route::resource('business-units', BusinessUnitController::class);
 
+    // Brands Routes
+    Route::resource('brands', BrandController::class);
 
-// Brands Routes
-Route::resource('brands', BrandController::class);
+    // Agencies Routes
+    Route::resource('agencies', AgencyController::class);
+});
 
+// Campaign data submission (full engagement + content pieces + metrics in one form)
+Route::get('submissions/create', [SubmissionController::class, 'create'])->name('submissions.create');
+Route::post('submissions', [SubmissionController::class, 'store'])->name('submissions.store');
+Route::get('submissions/{influencerRate}/edit', [SubmissionController::class, 'edit'])->name('submissions.edit');
+Route::put('submissions/{influencerRate}', [SubmissionController::class, 'update'])->name('submissions.update');
 
-// Agencies Routes
-Route::resource('agencies', AgencyController::class);
+// Same fields, uploaded in bulk as Excel/CSV
+Route::get('imports', [ImportController::class, 'index'])->name('imports.index');
+Route::post('imports', [ImportController::class, 'store'])->name('imports.store');
+Route::get('imports/template/{type}/{format}', [ImportController::class, 'template'])->name('imports.template');
+Route::get('imports/{batch}', [ImportController::class, 'show'])->name('imports.show');
+Route::post('imports/{batch}/confirm', [ImportController::class, 'confirm'])->name('imports.confirm');
+Route::delete('imports/{batch}', [ImportController::class, 'destroy'])->name('imports.destroy');
 
 
 // Influencers Routes

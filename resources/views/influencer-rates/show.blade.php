@@ -25,8 +25,8 @@
         </div>
         <div class="col-md-4 text-md-end">
             <div class="d-flex flex-column flex-md-row gap-2">
-                <a href="{{ route('influencer-rates.edit', $influencerRate) }}" class="btn btn-outline-primary">
-                    <i class="fas fa-edit me-2"></i>Edit Rate
+                <a href="{{ route('submissions.edit', $influencerRate) }}" class="btn btn-outline-primary">
+                    <i class="fas fa-edit me-2"></i>Edit Everything
                 </a>
                 <div class="dropdown">
                     <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">

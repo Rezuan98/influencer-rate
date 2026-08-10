@@ -16,6 +16,19 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
+        <!-- Agency -->
+        <div class="mt-4">
+            <x-input-label for="agency" :value="__('Agency')" />
+            <x-text-input id="agency" class="block mt-1 w-full" type="text" name="agency" :value="old('agency')" list="agency-options" required autocomplete="organization" placeholder="Pick yours or type a new one" />
+            <datalist id="agency-options">
+                @foreach($agencies as $agency)
+                    <option value="{{ $agency }}"></option>
+                @endforeach
+            </datalist>
+            <p class="mt-1 text-xs text-gray-500">{{ __('You will only see and submit data for this agency.') }}</p>
+            <x-input-error :messages="$errors->get('agency')" class="mt-2" />
+        </div>
+
         <!-- Password -->
         <div class="mt-4">
             <x-input-label for="password" :value="__('Password')" />

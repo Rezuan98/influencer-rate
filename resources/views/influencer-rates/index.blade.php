@@ -10,9 +10,14 @@
         <h4 class="mb-1">Influencer Rates</h4>
         <p class="text-muted mb-0">Manage campaign rates and influencer partnerships</p>
     </div>
-    <a href="{{ route('influencer-rates.create') }}" class="action-btn">
-        <i class="fas fa-plus me-2"></i>Add New Rate
-    </a>
+    <div class="d-flex gap-2">
+        <a href="{{ route('imports.index') }}" class="btn btn-outline-primary">
+            <i class="fas fa-file-import me-2"></i>Import Excel / CSV
+        </a>
+        <a href="{{ route('submissions.create') }}" class="action-btn">
+            <i class="fas fa-plus me-2"></i>Submit Campaign Data
+        </a>
+    </div>
 </div>
 
 <!-- Stats Row -->
@@ -227,7 +232,7 @@
                             <i class="fas fa-dollar-sign fa-4x text-muted mb-3" style="opacity: 0.3;"></i>
                             <h5 class="text-muted mb-3">No Influencer Rates Found</h5>
                             <p class="text-muted mb-4">Start building your influencer campaigns by adding the first rate.</p>
-                            <a href="{{ route('influencer-rates.create') }}" class="action-btn">
+                            <a href="{{ route('submissions.create') }}" class="action-btn">
                                 <i class="fas fa-plus me-2"></i>Add First Rate
                             </a>
                         </div>
