@@ -7,9 +7,16 @@ use Illuminate\Http\Request;
 
 class InfluencerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $influencers = Influencer::withCount('influencerRates')->latest()->paginate(15);
+        $influencers = Influencer::withCount('influencerRates')
+            ->withSum('influencerRates', 'total_amount')
+            ->withSum('deliverables', 'views')
+            ->when($request->filled('search'), fn ($q) => $q->where('name', 'like', '%'.$request->search.'%'))
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
         return view('influencers.index', compact('influencers'));
     }
 
@@ -36,12 +43,31 @@ class InfluencerController extends Controller
     {
         $influencer->load([
             'influencerRates.businessUnit',
-            'influencerRates.brand', 
+            'influencerRates.brand',
             'influencerRates.agency',
-            'influencerRates.campaign'
+            'influencerRates.campaign',
+            'influencerRates.deliverables',
+            'socialAccounts',
         ]);
-        
-        return view('influencers.show', compact('influencer'));
+
+        $deliverables = $influencer->influencerRates->flatMap->deliverables;
+        $published = $deliverables->where('status', 'published');
+
+        $performance = [
+            'total_views' => $published->sum('views'),
+            'total_engagement' => $published->sum(fn ($d) => $d->engagement),
+            'published_count' => $published->count(),
+            'pending_count' => $deliverables->where('status', '!=', 'published')->count(),
+            'by_platform' => $published->whereNotNull('platform')
+                ->groupBy('platform')
+                ->map(fn ($group) => [
+                    'count' => $group->count(),
+                    'views' => $group->sum('views'),
+                    'engagement' => $group->sum(fn ($d) => $d->engagement),
+                ]),
+        ];
+
+        return view('influencers.show', compact('influencer', 'performance'));
     }
 
     public function edit(Influencer $influencer)

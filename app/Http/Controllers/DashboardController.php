@@ -22,6 +22,11 @@ class DashboardController extends Controller
             'influencers' => Influencer::count(),
             'campaigns' => Campaign::count(),
             'total_budget' => InfluencerRate::sum('total_amount'),
+            'total_views' => \App\Models\Deliverable::where('status', 'published')->sum('views'),
+            'total_engagement' => \App\Models\Deliverable::where('status', 'published')
+                ->selectRaw('COALESCE(SUM(likes),0) + COALESCE(SUM(comments),0) + COALESCE(SUM(shares),0) as total')
+                ->value('total'),
+            'published_content' => \App\Models\Deliverable::where('status', 'published')->count(),
         ];
 
         // Get recent influencer rates (last 10)
@@ -33,7 +38,7 @@ class DashboardController extends Controller
         // Get top performing campaigns by budget
         $topCampaigns = Campaign::withSum('influencerRates', 'total_amount')
                               ->withCount('influencerRates')
-                              ->having('influencer_rates_sum_total_amount', '>', 0)
+                              ->whereHas('influencerRates', fn ($q) => $q->where('total_amount', '>', 0))
                               ->orderByDesc('influencer_rates_sum_total_amount')
                               ->limit(5)
                               ->get()

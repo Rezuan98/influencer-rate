@@ -2,6 +2,10 @@
 
 use Illuminate\Http\Request;
 
+// PHP 8.5 deprecates PDO::MYSQL_ATTR_SSL_CA, still referenced by Laravel 11's
+// vendor config; hide deprecations until the framework is upgraded.
+error_reporting(E_ALL & ~E_DEPRECATED);
+
 define('LARAVEL_START', microtime(true));
 
 // Determine if the application is in maintenance mode...

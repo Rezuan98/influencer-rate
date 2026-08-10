@@ -10,6 +10,8 @@ use App\Http\Controllers\AgencyController;
 use App\Http\Controllers\InfluencerController;
 use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\InfluencerRateController;
+use App\Http\Controllers\DeliverableController;
+use App\Http\Controllers\SocialAccountController;
 
 
 
@@ -52,6 +54,15 @@ Route::get('campaigns/{campaign}/influencers', [CampaignController::class, 'infl
 
 // Influencer Rates Routes
 Route::resource('influencer-rates', InfluencerRateController::class);
+
+// Deliverables (content pieces + performance metrics under an engagement)
+Route::post('influencer-rates/{influencerRate}/deliverables', [DeliverableController::class, 'store'])->name('deliverables.store');
+Route::put('deliverables/{deliverable}', [DeliverableController::class, 'update'])->name('deliverables.update');
+Route::delete('deliverables/{deliverable}', [DeliverableController::class, 'destroy'])->name('deliverables.destroy');
+
+// Social accounts (per influencer)
+Route::post('influencers/{influencer}/social-accounts', [SocialAccountController::class, 'store'])->name('social-accounts.store');
+Route::delete('social-accounts/{socialAccount}', [SocialAccountController::class, 'destroy'])->name('social-accounts.destroy');
 
 // Filtering Routes
 Route::get('influencer-rates/filter/business-unit/{businessUnit}', [InfluencerRateController::class, 'filterByBusinessUnit'])->name('influencer-rates.filter.business-unit');

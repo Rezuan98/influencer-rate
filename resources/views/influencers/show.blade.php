@@ -81,6 +81,194 @@
     </div>
 </div>
 
+<!-- Content Performance -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card info">
+            <div class="stat-icon"><i class="fas fa-eye"></i></div>
+            <div class="stat-number text-info">{{ number_format($performance['total_views']) }}</div>
+            <div class="stat-label">Total Views</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card danger">
+            <div class="stat-icon"><i class="fas fa-heart"></i></div>
+            <div class="stat-number text-danger">{{ number_format($performance['total_engagement']) }}</div>
+            <div class="stat-label">Total Engagement</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card success">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-number text-success">{{ $performance['published_count'] }}</div>
+            <div class="stat-label">Published Content</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card warning">
+            <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+            <div class="stat-number text-warning">{{ $performance['pending_count'] }}</div>
+            <div class="stat-label">Pending Content</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Platform Breakdown -->
+    <div class="col-xl-8">
+        <div class="bg-white rounded-3 shadow-sm p-4 h-100">
+            <h5 class="mb-4"><i class="fas fa-chart-pie text-info me-2"></i>Performance by Platform</h5>
+            @if($performance['by_platform']->count() > 0)
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="border-0 fw-semibold">Platform</th>
+                                <th class="border-0 fw-semibold">Posts</th>
+                                <th class="border-0 fw-semibold">Views</th>
+                                <th class="border-0 fw-semibold">Engagement</th>
+                                <th class="border-0 fw-semibold">Avg Views / Post</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($performance['by_platform']->sortByDesc('views') as $platform => $stats)
+                            <tr>
+                                <td>
+                                    <i class="fab fa-{{ $platform === 'tiktok' ? 'tiktok' : $platform }} me-2"></i>
+                                    <span class="fw-semibold">{{ ucfirst($platform) }}</span>
+                                </td>
+                                <td>{{ $stats['count'] }}</td>
+                                <td class="fw-semibold text-info">{{ number_format($stats['views']) }}</td>
+                                <td class="text-danger">{{ number_format($stats['engagement']) }}</td>
+                                <td>{{ $stats['count'] > 0 ? number_format($stats['views'] / $stats['count']) : '-' }}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <p class="text-muted mb-0">No published content with metrics yet.</p>
+            @endif
+        </div>
+    </div>
+
+    <!-- Social Accounts -->
+    <div class="col-xl-4">
+        <div class="bg-white rounded-3 shadow-sm p-4 h-100">
+            <h5 class="mb-4"><i class="fas fa-share-alt text-primary me-2"></i>Social Accounts</h5>
+            @forelse($influencer->socialAccounts as $account)
+                <div class="d-flex align-items-center justify-content-between border rounded-3 p-2 mb-2">
+                    <div>
+                        <i class="fab fa-{{ $account->platform === 'tiktok' ? 'tiktok' : $account->platform }} me-2"></i>
+                        @if($account->url)
+                            <a href="{{ $account->url }}" target="_blank" class="fw-semibold text-decoration-none">{{ $account->handle }}</a>
+                        @else
+                            <span class="fw-semibold">{{ $account->handle }}</span>
+                        @endif
+                        @if($account->followers)
+                            <small class="text-muted d-block ms-4">{{ number_format($account->followers) }} followers</small>
+                        @endif
+                    </div>
+                    <form action="{{ route('social-accounts.destroy', $account) }}" method="POST" onsubmit="return confirm('Remove this social account?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fas fa-times"></i></button>
+                    </form>
+                </div>
+            @empty
+                <p class="text-muted">No accounts added yet.</p>
+            @endforelse
+
+            <form action="{{ route('social-accounts.store', $influencer) }}" method="POST" class="mt-3 border-top pt-3">
+                @csrf
+                <div class="row g-2">
+                    <div class="col-5">
+                        <select name="platform" class="form-select form-select-sm" required>
+                            <option value="facebook">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="tiktok">TikTok</option>
+                            <option value="youtube">YouTube</option>
+                        </select>
+                    </div>
+                    <div class="col-7">
+                        <input type="text" name="handle" class="form-control form-control-sm" placeholder="@handle" required>
+                    </div>
+                    <div class="col-7">
+                        <input type="url" name="url" class="form-control form-control-sm" placeholder="Profile URL (optional)">
+                    </div>
+                    <div class="col-5">
+                        <input type="number" name="followers" class="form-control form-control-sm" placeholder="Followers" min="0">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-sm btn-primary w-100"><i class="fas fa-plus me-1"></i>Add Account</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- All Content & Metrics -->
+<div class="bg-white rounded-3 shadow-sm p-4 mb-4">
+    <h5 class="mb-4"><i class="fas fa-photo-video text-success me-2"></i>Content & Performance</h5>
+    @php $allDeliverables = $influencer->influencerRates->flatMap->deliverables; @endphp
+    @if($allDeliverables->count() > 0)
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="border-0 fw-semibold">Campaign</th>
+                        <th class="border-0 fw-semibold">Content</th>
+                        <th class="border-0 fw-semibold">Platform</th>
+                        <th class="border-0 fw-semibold">Type</th>
+                        <th class="border-0 fw-semibold">Status</th>
+                        <th class="border-0 fw-semibold">Views</th>
+                        <th class="border-0 fw-semibold">Likes</th>
+                        <th class="border-0 fw-semibold">Comments</th>
+                        <th class="border-0 fw-semibold">Shares</th>
+                        <th class="border-0 fw-semibold">Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($influencer->influencerRates as $rate)
+                        @foreach($rate->deliverables->sortByDesc('views') as $deliverable)
+                        <tr>
+                            <td><small class="fw-semibold">{{ $rate->campaign->name }}</small></td>
+                            <td>{{ $deliverable->title }}</td>
+                            <td>
+                                @if($deliverable->platform)
+                                    <i class="fab fa-{{ $deliverable->platform === 'tiktok' ? 'tiktok' : $deliverable->platform }} me-1"></i>{{ ucfirst($deliverable->platform) }}
+                                @else
+                                    <span class="text-muted">-</span>
+                                @endif
+                            </td>
+                            <td><small>{{ $deliverable->type }}</small></td>
+                            <td>
+                                <span class="badge bg-{{ $deliverable->status === 'published' ? 'success' : ($deliverable->status === 'rejected' ? 'danger' : 'warning') }}">
+                                    {{ ucfirst(str_replace('_', ' ', $deliverable->status)) }}
+                                </span>
+                            </td>
+                            <td class="fw-semibold text-info">{{ $deliverable->views !== null ? number_format($deliverable->views) : '-' }}</td>
+                            <td>{{ $deliverable->likes !== null ? number_format($deliverable->likes) : '-' }}</td>
+                            <td>{{ $deliverable->comments !== null ? number_format($deliverable->comments) : '-' }}</td>
+                            <td>{{ $deliverable->shares !== null ? number_format($deliverable->shares) : '-' }}</td>
+                            <td>
+                                @if($deliverable->content_url)
+                                    <a href="{{ $deliverable->content_url }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fas fa-external-link-alt"></i></a>
+                                @else
+                                    <span class="text-muted">-</span>
+                                @endif
+                            </td>
+                        </tr>
+                        @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @else
+        <p class="text-muted mb-0">No content recorded yet. Add deliverables from the engagement page.</p>
+    @endif
+</div>
+
 <div class="row g-4">
     <!-- Campaign History -->
     <div class="col-xl-8">

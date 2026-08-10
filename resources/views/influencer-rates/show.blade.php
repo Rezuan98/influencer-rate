@@ -332,6 +332,143 @@
     </div>
 </div>
 @endif
+
+<!-- Deliverables & Performance -->
+<div class="bg-white rounded-3 shadow-sm p-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="mb-0"><i class="fas fa-photo-video text-success me-2"></i>Deliverables &amp; Performance</h5>
+        <button class="btn btn-sm btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#addDeliverableForm">
+            <i class="fas fa-plus me-1"></i>Add Deliverable
+        </button>
+    </div>
+
+    <div class="collapse mb-4" id="addDeliverableForm">
+        <form action="{{ route('deliverables.store', $influencerRate) }}" method="POST" class="border rounded-3 p-3">
+            @csrf
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">Title</label>
+                    <input type="text" name="title" class="form-control form-control-sm" placeholder="Content 1 — Facebook" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Type</label>
+                    <input type="text" name="type" class="form-control form-control-sm" placeholder="Reel / Static / Review" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Platform</label>
+                    <select name="platform" class="form-select form-select-sm">
+                        <option value="">-</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="youtube">YouTube</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Status</label>
+                    <select name="status" class="form-select form-select-sm" required>
+                        <option value="pending">Pending</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="submitted">Submitted</option>
+                        <option value="published">Published</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">Content URL</label>
+                    <input type="url" name="content_url" class="form-control form-control-sm" placeholder="https://...">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Views</label>
+                    <input type="number" name="views" class="form-control form-control-sm" min="0">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Reach</label>
+                    <input type="number" name="reach" class="form-control form-control-sm" min="0">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Likes</label>
+                    <input type="number" name="likes" class="form-control form-control-sm" min="0">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Comments</label>
+                    <input type="number" name="comments" class="form-control form-control-sm" min="0">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Shares</label>
+                    <input type="number" name="shares" class="form-control form-control-sm" min="0">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small mb-1">Published Date</label>
+                    <input type="date" name="published_at" class="form-control form-control-sm">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-save me-1"></i>Save Deliverable</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if($influencerRate->deliverables->count() > 0)
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="border-0 fw-semibold">Content</th>
+                        <th class="border-0 fw-semibold">Platform</th>
+                        <th class="border-0 fw-semibold">Type</th>
+                        <th class="border-0 fw-semibold">Status</th>
+                        <th class="border-0 fw-semibold">Views</th>
+                        <th class="border-0 fw-semibold">Likes</th>
+                        <th class="border-0 fw-semibold">Comments</th>
+                        <th class="border-0 fw-semibold">Shares</th>
+                        <th class="border-0 fw-semibold">Link</th>
+                        <th class="border-0 fw-semibold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($influencerRate->deliverables->sortByDesc('views') as $deliverable)
+                    <tr>
+                        <td class="fw-semibold">{{ $deliverable->title }}</td>
+                        <td>
+                            @if($deliverable->platform)
+                                <i class="fab fa-{{ $deliverable->platform === 'tiktok' ? 'tiktok' : $deliverable->platform }} me-1"></i>{{ ucfirst($deliverable->platform) }}
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
+                        <td><small>{{ $deliverable->type }}</small></td>
+                        <td>
+                            <span class="badge bg-{{ $deliverable->status === 'published' ? 'success' : ($deliverable->status === 'rejected' ? 'danger' : 'warning') }}">
+                                {{ ucfirst(str_replace('_', ' ', $deliverable->status)) }}
+                            </span>
+                        </td>
+                        <td class="fw-semibold text-info">{{ $deliverable->views !== null ? number_format($deliverable->views) : '-' }}</td>
+                        <td>{{ $deliverable->likes !== null ? number_format($deliverable->likes) : '-' }}</td>
+                        <td>{{ $deliverable->comments !== null ? number_format($deliverable->comments) : '-' }}</td>
+                        <td>{{ $deliverable->shares !== null ? number_format($deliverable->shares) : '-' }}</td>
+                        <td>
+                            @if($deliverable->content_url)
+                                <a href="{{ $deliverable->content_url }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fas fa-external-link-alt"></i></a>
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
+                        <td>
+                            <form action="{{ route('deliverables.destroy', $deliverable) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this deliverable?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @else
+        <p class="text-muted mb-0">No deliverables yet. Use "Add Deliverable" to record content and its performance.</p>
+    @endif
+</div>
 @endsection
 
 @push('styles')

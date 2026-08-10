@@ -92,6 +92,100 @@
     </div>
 </div>
 
+<!-- Campaign Performance -->
+<div class="row g-4 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card info">
+            <div class="stat-icon"><i class="fas fa-eye"></i></div>
+            <div class="stat-number text-info">{{ number_format($totals['views']) }}</div>
+            <div class="stat-label">Total Views</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card danger">
+            <div class="stat-icon"><i class="fas fa-heart"></i></div>
+            <div class="stat-number text-danger">{{ number_format($totals['engagement']) }}</div>
+            <div class="stat-label">Total Engagement</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card success">
+            <div class="stat-icon"><i class="fas fa-photo-video"></i></div>
+            <div class="stat-number text-success">{{ $totals['published'] }}</div>
+            <div class="stat-label">Published Posts</div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card warning">
+            <div class="stat-icon"><i class="fas fa-coins"></i></div>
+            <div class="stat-number text-warning">
+                @if($totals['cost_per_kview'])
+                    <strong>৳</strong>{{ number_format($totals['cost_per_kview'], 0) }}
+                @else
+                    -
+                @endif
+            </div>
+            <div class="stat-label">Cost per 1K Views</div>
+        </div>
+    </div>
+</div>
+
+<!-- Influencer Performance Leaderboard -->
+<div class="bg-white rounded-3 shadow-sm p-4 mb-4">
+    <h5 class="mb-4"><i class="fas fa-trophy text-warning me-2"></i>Influencer Performance</h5>
+    @if($roster->count() > 0)
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="border-0 fw-semibold">#</th>
+                        <th class="border-0 fw-semibold">Influencer</th>
+                        <th class="border-0 fw-semibold">Budget</th>
+                        <th class="border-0 fw-semibold">Published</th>
+                        <th class="border-0 fw-semibold">Pending</th>
+                        <th class="border-0 fw-semibold">Views</th>
+                        <th class="border-0 fw-semibold">Engagement</th>
+                        <th class="border-0 fw-semibold">৳ / 1K Views</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($roster as $entry)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>
+                            <a href="{{ route('influencers.show', $entry->rate->influencer) }}" class="fw-semibold text-decoration-none">
+                                {{ $entry->rate->influencer->name }}
+                            </a>
+                            <small class="text-muted d-block">{{ $entry->rate->brand->name }} · {{ $entry->rate->agency->name }}</small>
+                        </td>
+                        <td class="fw-semibold text-success"><strong>৳</strong>{{ number_format($entry->rate->total_amount, 0) }}</td>
+                        <td><span class="badge bg-success">{{ $entry->published }}</span></td>
+                        <td>
+                            @if($entry->pending > 0)
+                                <span class="badge bg-warning text-dark">{{ $entry->pending }}</span>
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
+                        <td class="fw-semibold text-info">{{ $entry->views ? number_format($entry->views) : '-' }}</td>
+                        <td class="text-danger">{{ $entry->engagement ? number_format($entry->engagement) : '-' }}</td>
+                        <td>
+                            @if($entry->cost_per_kview)
+                                <strong>৳</strong>{{ number_format($entry->cost_per_kview, 0) }}
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @else
+        <p class="text-muted mb-0">No influencers assigned to this campaign yet.</p>
+    @endif
+</div>
+
 <div class="row g-4">
     <!-- Campaign Influencers -->
     <div class="col-xl-8">

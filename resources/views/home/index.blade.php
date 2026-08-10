@@ -69,6 +69,31 @@
     </div>
 </div>
 
+<!-- Content Performance Row -->
+<div class="row g-4 mt-1">
+    <div class="col-xl-4 col-md-4">
+        <div class="stat-card info">
+            <div class="stat-icon"><i class="fas fa-eye"></i></div>
+            <div class="stat-number text-info">{{ number_format($stats['total_views'] ?? 0) }}</div>
+            <div class="stat-label">Total Content Views</div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-md-4">
+        <div class="stat-card danger">
+            <div class="stat-icon"><i class="fas fa-heart"></i></div>
+            <div class="stat-number text-danger">{{ number_format($stats['total_engagement'] ?? 0) }}</div>
+            <div class="stat-label">Total Engagement</div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-md-4">
+        <div class="stat-card success">
+            <div class="stat-icon"><i class="fas fa-photo-video"></i></div>
+            <div class="stat-number text-success">{{ number_format($stats['published_content'] ?? 0) }}</div>
+            <div class="stat-label">Published Content Pieces</div>
+        </div>
+    </div>
+</div>
+
 <!-- Quick Actions Section -->
 <div class="quick-actions">
     <h4 class="mb-4">

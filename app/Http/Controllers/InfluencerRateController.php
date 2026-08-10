@@ -60,7 +60,7 @@ class InfluencerRateController extends Controller
     // Get top brands by budget
     $topBrands = Brand::withCount('influencerRates')
         ->withSum('influencerRates', 'total_amount')
-        ->having('influencer_rates_sum_total_amount', '>', 0)
+        ->whereHas('influencerRates', fn ($q) => $q->where('total_amount', '>', 0))
         ->orderByDesc('influencer_rates_sum_total_amount')
         ->get()
         ->map(function($brand) {
@@ -71,7 +71,7 @@ class InfluencerRateController extends Controller
     // Get top influencers by earnings
     $topInfluencers = Influencer::withCount('influencerRates')
         ->withSum('influencerRates', 'total_amount')
-        ->having('influencer_rates_sum_total_amount', '>', 0)
+        ->whereHas('influencerRates', fn ($q) => $q->where('total_amount', '>', 0))
         ->orderByDesc('influencer_rates_sum_total_amount')
         ->get()
         ->map(function($influencer) {
@@ -153,11 +153,12 @@ class InfluencerRateController extends Controller
     public function show(InfluencerRate $influencerRate)
     {
         $influencerRate->load([
-            'businessUnit', 
-            'brand', 
-            'agency', 
-            'influencer', 
-            'campaign'
+            'businessUnit',
+            'brand',
+            'agency',
+            'influencer',
+            'campaign',
+            'deliverables'
         ]);
         
         // Get related rates from the same campaign or same influencer (excluding current rate)

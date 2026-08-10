@@ -65,12 +65,16 @@
                 </h5>
             </div>
             <div class="col-md-6 text-end">
-                <div class="input-group" style="max-width: 300px; margin-left: auto;">
+                <form method="GET" action="{{ route('campaigns.index') }}" class="input-group" style="max-width: 360px; margin-left: auto;">
                     <span class="input-group-text">
                         <i class="fas fa-search"></i>
                     </span>
-                    <input type="text" class="form-control" placeholder="Search campaigns..." id="searchCampaigns">
-                </div>
+                    <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="Search campaigns..." id="searchCampaigns">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    @if(request('search'))
+                        <a href="{{ route('campaigns.index') }}" class="btn btn-outline-secondary">Clear</a>
+                    @endif
+                </form>
             </div>
         </div>
     </div>
